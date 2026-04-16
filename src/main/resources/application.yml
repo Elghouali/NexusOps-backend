@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: nexusops-backend
+
+  # Database Configuration (Railway injects these variables automatically)
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/nexusops}
+    username: ${DB_USER:saas_admin}
+    password: ${DB_PASSWORD:securepassword123}
+    driver-class-name: org.postgresql.Driver
+
+  # JPA / Hibernate Settings
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        # This FORCES Hibernate to use your new file!
+        tenant_identifier_resolver: com.nexusops.backend.security.tenant.TenantIdentifierResolver
+
+# Security & JWT Configuration
+nexusops:
+  jwt:
+    # Notice the colon and the Base64 string! This saves you from local crashes.
+    secret: ${JWT_SECRET:MzE0MTU5MjY1MzU4OTc5MzIzODQ2MjY0MzM4MzI3OTU=}
+    expiration: 86400000 # 24 hours in milliseconds
+
+# Server Configuration
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+
+# Custom Environment Variables for CORS
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+
+# AWS Infrastructure Credentials for Terraform Service
+aws:
+  accessKeyId: ${AWS_ACCESS_KEY_ID:fake-key-do-not-use}
+  secretAccessKey: ${AWS_SECRET_ACCESS_KEY:fake-secret-do-not-use}
+  region: ${AWS_REGION:us-east-1}

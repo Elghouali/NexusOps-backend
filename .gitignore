@@ -1,0 +1,17 @@
+# Node
+node_modules/
+dist/
+.env
+
+# Java/Spring Boot
+target/
+*.jar
+*.war
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+.terraform/
+application-secrets.yml
